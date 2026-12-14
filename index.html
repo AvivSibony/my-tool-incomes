@@ -57,6 +57,8 @@ nav button.on{color:var(--ink);font-weight:800}
 .pick{display:flex;gap:8px;margin:6px 0}.pick select{flex:1}
 .arrow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 18px;font-size:24px;line-height:1.2;color:var(--ink)}
 .mhead{margin:4px 0 8px}.mhead b{font-size:20px}
+.scrollbox{max-height:300px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.scrollbox .item:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -113,7 +115,7 @@ function home(){
       h('div',{class:'left'},(left<0?'חריגה של ':'נשאר ')+f(Math.abs(left))),
       h('div',{class:'bar'},h('i',{style:'width:'+Math.min(100,r*100)+'%'})),
       h('div',{class:'sub'},'הוצאת '+f(s)+' מתוך '+f(a)))});
-  const list=[...m.expenses].sort((a,b)=>b.id-a.id).slice(0,8).map(e=>exRow(m,e));
+  const list=[...m.expenses].sort((a,b)=>b.date<a.date?-1:b.date>a.date?1:b.id-a.id).map(e=>exRow(m,e));
   return h('div',{},
     head,
     h('div',{class:'total'},f(m.salary-totalSpent),h('small',{},'נשאר מהשכר')),
@@ -122,7 +124,7 @@ function home(){
     over.length?h('div',{class:'banner'},'חריגה מהתקציב: '+over.join(', ')):'',
     ...cards,
     h('button',{class:'btn alt',onclick:()=>{vk=k0;tab='sum';render();scrollTo(0,0)}},'היסטוריה של חודשים קודמים ›'),
-    list.length?h('h2',{},'הוצאות אחרונות'):'',...list);
+    list.length?h('h2',{},'הוצאות אחרונות ('+list.length+')'):'',list.length?h('div',{class:'scrollbox'},...list):'');
 }
 
 const COL={fixed:'#1f7a6d',lux:'#d98e04',save:'#3b6fb6',inv:'#7a4fa3'};
